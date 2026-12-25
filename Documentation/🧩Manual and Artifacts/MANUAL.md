@@ -37,7 +37,7 @@ The picture shows the shipped template with no device. The Touch Panel Builder d
 
 1. Read `role` to know the kind of API.
 2. Read `api_versions`, `api_proto` and `api_auth`.
-3. Read `priority`. A value of 100 or more means that the registry asks not to be used.
+3. Read `priority`. A value of 100 or more means that the registry asks clients not to use it.
 
 ### Find a registry with DNS
 
@@ -57,6 +57,6 @@ The picture shows the shipped template with no device. The Touch Panel Builder d
 ## Limits
 
 - The plugin reads mDNS only. It never opens an HTTP connection.
-- The rows are not retained. They are restated every 30 seconds.
+- The plugin does not retain the rows. It publishes them again every 30 seconds.
 
 *Part of APK.audio. MIT Licence.*
