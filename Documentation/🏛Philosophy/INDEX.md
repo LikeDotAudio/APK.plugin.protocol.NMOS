@@ -7,5 +7,6 @@ The principles this code keeps, each pointed at the code that keeps it.
 <!-- wiki:index -->
 | Page | What |
 |---|---|
+| [CHARACTER.md](CHARACTER.md) | The character of PLUGIN.NMOS |
 | [PRINCIPLES.md](PRINCIPLES.md) | Principles PLUGIN.NMOS keeps |
 <!-- /wiki:index -->
