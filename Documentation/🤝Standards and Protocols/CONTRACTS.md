@@ -71,4 +71,28 @@ The source holds these names. Each one is not a contract, for the reason given.
 | `APK.audio/System/Protocols/nmos/Device/nmos-cpp_local_3210` | `SRC/src/lib.rs:586` | test value in unit test code: instance of pattern `APK.audio/System/Protocols/nmos/Device/<id>[/<field>]` |
 | `APK.audio/System/Protocols/nmos/Device/nmos-cpp_local_3212` | `SRC/src/lib.rs:671` | test value in unit test code: instance of pattern `APK.audio/System/Protocols/nmos/Device/<id>[/<field>]` |
 
+## Additions from the line-by-line audit
+
+Paths follow the convention at the top of this page.
+
+### Discovery, presence and labels
+
+| Contract | Detail | Kept at |
+|---|---|---|
+| Presence | class `Media Node` | `src/lib.rs:503-505` |
+| Exports | `run_browse_agent`, `unicast`, `auth_label`, `summarise_versions`, `version_key` | `src/lib.rs` |
+| Unicast DNS | port 53, timeout 2 s, resolvers from `/etc/resolv.conf`; record types A, CNAME, PTR, TXT, AAAA, SRV | `src/unicast.rs:75-85` |
+| Panel | models in `gui/manifest.json`, template `gui/nmos/nmos.json` | `gui/manifest.json` |
+| Compose label | profile `discovery`. The label `audio.apk.endpoint.1` names `http://127.0.0.1:3212/x-nmos/node/v1.3/self`; no code in this repository opens that port | `Docker/docker-compose.yml:39` |
+
+## Audit coverage
+
+**Read line by line** (11 files): `.gitignore`, `Docker/docker-compose.yml`, `SRC/Cargo.toml`, `SRC/agent.toml`, `SRC/config.ini`, `SRC/examples/unicast_discover.rs`, `SRC/gui/manifest.json`, `SRC/src/bin/apk-nmos.rs`, `SRC/src/lib.rs`, `SRC/src/self_test.rs`, `SRC/src/unicast.rs`.
+
+Limit of that reading: blank lines, comment-only `//` lines, lines that hold only a closing bracket, and inline `#[cfg(test)]` modules were left out. A line was cut at 300 characters.
+
+**Scanned by script only** for widget types and topics: `SRC/gui/nmos/nmos.json`.
+
+**Not read:** `.github/workflows/ci.yml`, `SRC/src/unicast_tests.rs`.
+
 *Part of APK.audio. MIT Licence.*
