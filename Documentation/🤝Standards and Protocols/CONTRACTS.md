@@ -62,5 +62,13 @@ The binary is built on `apk-plugin-runner` (the `APK.plugin.SDK` repository). Th
 |---|---|---|---|---|
 | `AgentReport::unavailable` (module `nmos`) | publish | no (QoS 0, restated) | said when `config.ini` is refused or the mDNS daemon does not start; the agent stays up and retries | `SRC/src/lib.rs:139-148`, `:328-344` |
 
+## Names in the source that are not contracts
+
+The source holds these names. Each one is not a contract, for the reason given.
+
+| Name | File and line | Why |
+|---|---|---|
+| `APK.audio/System/Protocols/nmos/Device/nmos-cpp_local_3210` | `SRC/src/lib.rs:586` | test value in unit test code: instance of pattern `APK.audio/System/Protocols/nmos/Device/<id>[/<field>]` |
+| `APK.audio/System/Protocols/nmos/Device/nmos-cpp_local_3212` | `SRC/src/lib.rs:671` | test value in unit test code: instance of pattern `APK.audio/System/Protocols/nmos/Device/<id>[/<field>]` |
 
 *Part of APK.audio. MIT Licence.*
