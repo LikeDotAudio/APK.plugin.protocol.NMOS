@@ -56,4 +56,11 @@ The binary is built on `apk-plugin-runner` (the `APK.plugin.SDK` repository). Th
 | Presence, retained | `APK.audio/Discovery/nmos/{deviceId}`, plus a `presence_topic` leaf beside each device | `DISCOVERY.Engine/SRC/RUNNER/src/presence/mod.rs:4` |
 | Device panels, retained | `APK.audio/System/Gui/Panels/<key>`, built from `gui/manifest.json` and its template | `DISCOVERY.Engine/SRC/RUNNER/src/panels.rs:92` |
 
+## Addition: agent state when discovery cannot run
+
+| Contract | Direction | Retained | Detail | Kept at |
+|---|---|---|---|---|
+| `AgentReport::unavailable` (module `nmos`) | publish | no (QoS 0, restated) | said when `config.ini` is refused or the mDNS daemon does not start; the agent stays up and retries | `SRC/src/lib.rs:139-148`, `:328-344` |
+
+
 *Part of APK.audio. MIT Licence.*
